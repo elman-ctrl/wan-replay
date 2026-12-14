@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f8;color:#122c40;font:15px system-ui,sans-serif}
+header,.row,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{background:#102c40;color:white;padding:14px max(5%,calc(50% - 510px));font-size:20px}
+header span{color:#69eed1;font-size:28px;vertical-align:middle}
+small,output,footer{font:12px monospace;letter-spacing:.04em}
+main{width:min(90%,1020px);margin:34px auto}
+h1,h2{margin:0;letter-spacing:-.04em}
+h1{font-size:clamp(25px,4vw,40px)}
+h2{font-size:21px}
+p,footer,th{color:#526777}
+p{margin:6px 0 22px}
+button,select{border:1px solid #ccd7df;border-radius:7px;background:white;padding:10px;color:inherit;font-weight:600;cursor:pointer}
+button:hover{background:#e5f4f4}
+#importer{background:#116658;color:white;white-space:nowrap}
+.controls,section{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+article,.controls,section{padding:22px;background:white;border:1px solid #dce4ea;border-radius:14px;margin:16px 0}
+label{font-weight:600;font-size:14px}
+select,input{width:100%;margin:10px 0 0;accent-color:#087867}
+output{float:right;color:#116658;font-weight:bold}
+section{background:#12354a;color:#fff}
+section b{display:block;font:600 32px monospace;margin:7px 0}
+section small{color:#a5e8dc}
+.legend{justify-content:flex-start;margin:20px 0;gap:20px}
+i{font:14px system-ui}
+i:before{content:'';display:inline-block;width:10px;height:10px;background:#108879;margin-right:7px;border-radius:3px}
+i+i:before{background:#5365d8}
+i+i+i:before{background:#d45644}
+.track{display:grid;grid-template-columns:85px 1fr;align-items:center;margin:12px 0;font-size:14px}
+svg{width:100%;height:32px;border-radius:5px}
+article p{font-size:13px;margin:16px 0 0}
+table{border-collapse:collapse;width:100%;text-align:left;margin-top:12px;font-size:14px}
+td,th{padding:10px 0;border-bottom:1px solid #e7ecf0}
+#error{color:#a22}
+:focus-visible{outline:3px solid #bc8000}
+@media(max-width:620px){.controls{grid-template-columns:1fr}section{gap:10px;font-size:12px}section b{font-size:21px}section small{font-size:10px}article,section,.controls{padding:13px}header small{font-size:10px}.track{grid-template-columns:68px 1fr}h2{font-size:18px}}

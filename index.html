@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WAN Replay · Failover lab</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><span>⌁</span> WAN Replay</strong><small>NETWORK LAB &nbsp; / &nbsp; 01</small></header>
+<main>
+<div class="row"><h1>Failover simulator</h1><button id="importer">↑ Import CSV</button><input hidden type="file" id="file" accept=".csv"></div>
+<p>Replay one-second probes and compare your routing policy with a fixed baseline.</p>
+<div class="controls">
+<label>Incident<select id="scenario"><option>Unstable fiber</option><option>Both links down</option><option>Brief packet loss</option></select></label>
+<label>Switch after <output id="f"></output><input id="fail" type="range" min="1" max="10" value="2"></label>
+<label>Restore fiber after <output id="r"></output><input id="restore" type="range" min="1" max="30" value="12"></label>
+</div>
+<p role="alert" id="error"></p>
+<section aria-live="polite" id="metrics"></section>
+<article>
+<div class="row"><h2>Traffic timeline</h2><small id="duration"></small></div>
+<div class="legend"><i>Fiber</i><i>LTE</i><i>Offline</i></div>
+<div id="chart"></div>
+<p>Baseline switches after 3 failed probes and restores after 5 successful probes.</p>
+</article>
+<article><div class="row"><h2>Route changes</h2><button id="save">↓ Export CSV</button></div>
+<table><thead><tr><th>Elapsed</th><th>New route</th><th>Trigger</th></tr></thead><tbody id="events"></tbody></table>
+<p id="note"></p></article>
+<footer>Local simulation · No router connection · Times in seconds</footer>
+</main>
+<script src="engine.js"></script><script src="app.js"></script>
+</html>
