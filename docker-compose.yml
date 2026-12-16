@@ -1,0 +1,9 @@
+services:
+  site:
+    image: nginx:alpine
+    ports: ["127.0.0.1:${PORT:-8080}:80"]
+    volumes:
+      - ./template/index.html:/usr/share/nginx/html/index.html:ro
+      - ./frontend/src/app.js:/usr/share/nginx/html/app.js:ro
+      - ./frontend/src/engine.js:/usr/share/nginx/html/engine.js:ro
+      - ./frontend/src/style.css:/usr/share/nginx/html/style.css:ro

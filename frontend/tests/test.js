@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const {parseTrace, replay} = require("./engine");
+const {parseTrace, replay} = require("../src/engine");
 const ok = [1,1], broken = [0,1], dead = [0,0];
 test("normalizes Windows traces", () =>
   assert.deepEqual(parseTrace("second,fiber,lte\r\n0,1,1\r\n"), [ok]));
