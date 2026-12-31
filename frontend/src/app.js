@@ -5,7 +5,7 @@ const scenarios = [
   [[20,98]],
   [[7,8],[19,21],[70,71],[86,88]]
 ];
-let imported, current;
+let imported, current, importGeneration = 0;
 function samples() {
   const index = el("scenario").selectedIndex;
   if (index === 3) return imported;
@@ -51,18 +51,22 @@ el("importer").onclick = () => el("file").click();
 el("file").onchange = async event => {
   const file = event.target.files[0];
   if (!file) return;
+  const generation = ++importGeneration;
+  // Keep the File reference and clear the input so reselecting it works.
+  event.target.value = "";
   try {
     if (file.size > 1200000) throw Error("File exceeds 1.2 MB.");
-    imported = parseTrace(await file.text());
+    const text = await file.text();
+    if (generation !== importGeneration) return;
+    imported = parseTrace(text);
     const select = el("scenario");
     if (select.length === 3) select.add(new Option("Imported trace"));
     select.selectedIndex = 3;
     el("error").textContent = "";
     render();
   } catch (err) {
-    el("error").textContent = err.message;
+    if (generation === importGeneration) el("error").textContent = err.message;
   }
-  event.target.value = "";
 };
 el("save").onclick = () => {
   const rows = current.events.map(e => [e.second,e.path ? "LTE":"Fiber",e.reason].join(","));
